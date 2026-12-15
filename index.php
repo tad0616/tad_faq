@@ -45,7 +45,7 @@ switch ($op) {
         break;
 
     default:
-        if (! empty($fcsn)) {
+        if (!empty($fcsn)) {
             list_faq($fcsn);
             $op = 'list_faq';
         } else {
@@ -57,7 +57,7 @@ switch ($op) {
 
 $xoopsTpl->assign('now_op', $op);
 $xoopsTpl->assign('toolbar', Utility::toolbar_bootstrap($interface_menu, false, $interface_icon));
-$xoTheme->addStylesheet('modules/tad_faq/css/module.css');
+$xoTheme->addStylesheet('modules/tad_faq/css/module.css?t=20260812');
 
 require_once XOOPS_ROOT_PATH . '/footer.php';
 
@@ -80,7 +80,7 @@ function list_all()
     $data = [];
     $i    = 3;
     while (list($fcsn, $of_fcsn, $title, $description, $sort, $cate_pic) = $xoopsDB->fetchRow($result)) {
-        if (! in_array($fcsn, $read_power)) {
+        if (!in_array($fcsn, $read_power)) {
             continue;
         }
 
@@ -118,7 +118,7 @@ function list_faq($fcsn = '')
     $faq_edit_power = Utility::power_chk('faq_edit', $fcsn);
 
     //依據該群組是否對該權限項目有使用權之判斷 ，做不同之處理
-    if (! $faq_read_power) {
+    if (!$faq_read_power) {
         redirect_header($_SERVER['PHP_SELF'], 3, _MD_TADFAQ_NO_ACCESS_POWER);
     }
 
@@ -147,6 +147,7 @@ function list_faq($fcsn = '')
     $xoopsTpl->assign('cate_title', $cate['title']);
     $xoopsTpl->assign('faq', $faq);
     $xoopsTpl->assign('faq_edit_power', $faq_edit_power);
+    Utility::setup_meta(_MD_TADFAQ_FAQ . '/' . $cate['title']);
 }
 
 //刪除tad_faq_content某筆資料資料
@@ -192,14 +193,14 @@ function tad_faq_content_form($fcsn = '', $fqsn = '')
     global $xoopsTpl;
 
     //抓取預設值
-    $DBV = ! empty($fqsn) ? get_tad_faq_content($fqsn) : [];
+    $DBV = !empty($fqsn) ? get_tad_faq_content($fqsn) : [];
 
     //預設值設定
-    $fqsn    = (! isset($DBV['fqsn'])) ? $fqsn : $DBV['fqsn'];
-    $fcsn    = (! isset($DBV['fcsn'])) ? $fcsn : $DBV['fcsn'];
-    $title   = (! isset($DBV['title'])) ? '' : $DBV['title'];
-    $content = (! isset($DBV['content'])) ? '' : $DBV['content'];
-    $enable  = (! isset($DBV['enable'])) ? '1' : $DBV['enable'];
+    $fqsn    = (!isset($DBV['fqsn'])) ? $fqsn : $DBV['fqsn'];
+    $fcsn    = (!isset($DBV['fcsn'])) ? $fcsn : $DBV['fcsn'];
+    $title   = (!isset($DBV['title'])) ? '' : $DBV['title'];
+    $content = (!isset($DBV['content'])) ? '' : $DBV['content'];
+    $enable  = (!isset($DBV['enable'])) ? '1' : $DBV['enable'];
 
     $faq_cate_opt = get_faq_cate_opt($fcsn);
 
@@ -223,7 +224,7 @@ function insert_tad_faq_content()
     global $xoopsDB, $xoopsUser;
 
     $content = Wcag::amend($_POST['content']);
-    $fcsn    = ! empty($_POST['new_cate']) ? insert_tad_faq_cate($_POST['new_cate']) : $_POST['fcsn'];
+    $fcsn    = !empty($_POST['new_cate']) ? insert_tad_faq_cate($_POST['new_cate']) : $_POST['fcsn'];
 
     $uid  = ($xoopsUser) ? $xoopsUser->uid() : 0;
     $sort = get_max_faq_sort($fcsn);
@@ -239,7 +240,7 @@ function update_tad_faq_content($fqsn = '')
 {
     global $xoopsDB;
     $content = Wcag::amend($_POST['content']);
-    $fcsn    = ! empty($_POST['new_cate']) ? insert_tad_faq_cate($_POST['new_cate']) : $_POST['fcsn'];
+    $fcsn    = !empty($_POST['new_cate']) ? insert_tad_faq_cate($_POST['new_cate']) : $_POST['fcsn'];
     $now     = date('Y-m-d H:i:s', xoops_getUserTimestamp(time()));
     $sql     = 'UPDATE `' . $xoopsDB->prefix('tad_faq_content') . '` SET `fcsn` = ?, `title` = ?, `post_date` = ?, `content` = ?, `enable` = ? WHERE `fqsn` = ?';
     Utility::query($sql, 'isisii', [$fcsn, $_POST['title'], $now, $content, $_POST['enable'], $fqsn]) or Utility::web_error($sql, __FILE__, __LINE__);

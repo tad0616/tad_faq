@@ -1,32 +1,20 @@
-
 a.Q {
   display: block;
   margin-left: 0px;
-  height:24px;
+  height: 24px;
 
   padding: 5px 10px 5px 10px;
   font-size: 100%;
-  color: rgb(80,80,80);
+  color: rgb(80, 80, 80);
   text-decoration: none;
 }
-/*
-
-a.Q:hover {
-  background-color: rgb(240,255,64);
-  color: rgb(255,0,128);
-  border-top: 1px solid #717171;
-  border-left: 1px solid #717171;
-  border-bottom: 1px solid #FFFFFF;
-  border-right: 1px solid #FFFFFF;
-}
-*/
 
 a.unable {
-  color: #B3B3B3;
+  color: #4b4b4b;
 }
 
 a.unable:hover {
-  color: red;
+  color: #a00000;
 }
 
 .faq_content {
@@ -36,5 +24,49 @@ a.unable:hover {
 .counter {
   float: right;
   font-size: 92%;
-  color: rgb(180,180,180);
+  color: #4b4b4b;
+}
+
+.faq_title {
+  cursor: pointer;
+}
+
+.faq_title.btn-link {
+  color: #004a99 !important;
+  text-decoration: none;
+}
+
+.faq_title.btn-link:hover,
+.faq_title.btn-link:focus {
+  color: #003366 !important;
+  text-decoration: underline;
+}
+
+.faq_title:focus,
+.btn:focus,
+.form-control:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* 鍵盤焦點提示 */
+.faq_title:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  position: relative;
+  overflow: visible !important;
+  z-index: 100;
+}
+
+/* FAQ 按鈕使用完整的焦點框 */
+.faq_title:focus-visible::after {
+  content: "";
+  position: absolute;
+  overflow: visible !important;
+  inset: 1px;
+  border: 3px solid #0654a3;
+  box-shadow: 0 0 0 4px #ffffff;
+  pointer-events: none;
 }

@@ -14,7 +14,7 @@
     <div class="well card card-body bg-light m-1">
         <a href="index.php?fcsn=<{$data.fcsn}>" class="text-left text-start">
         <{$data.title}>
-        <span class="badge badge-info bg-info"><{$data.num}></span>
+        <span class="badge badge-primary bg-primary"><{$data.num}></span>
         </a>
     </div>
     <{/if}>
