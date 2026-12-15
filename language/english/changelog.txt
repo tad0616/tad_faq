@@ -1,4 +1,4 @@
-Tad FAQ 4.1 (released on 2026-12-15)
+Tad FAQ 4.1 (released on 2026-12-16)
 ====================================
 1. Raise minimum requirements to PHP 8.3 and XOOPS 2.5.11
 2. Fix missing permission checks on frontend FAQ create, edit, delete, status toggle, and sort actions

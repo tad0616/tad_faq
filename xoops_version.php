@@ -16,8 +16,8 @@ $modversion['image'] = "images/logo_{$xoopsConfig['language']}.png";
 $modversion['dirname'] = basename(__DIR__);
 
 //---模組狀態資訊---//
-// release: 2026-12-15 v4.1
-$modversion['release_date'] = '2026-12-15';
+// release: 2026-12-16 v4.1.0
+$modversion['release_date'] = '2026-12-16';
 $modversion['module_website_url'] = 'https://tad0616.net/';
 $modversion['module_website_name'] = _MI_TAD_WEB;
 $modversion['module_status'] = 'release';
