@@ -1,5 +1,10 @@
 <div class="pull-right float-right pull-end">
-    <a href="copysfaq.php?op=import_faq&categoryid=<{$categoryid|default:''}>" class="btn btn-lg btn-info"><i class="fa fa-cloud-download" aria-hidden="true"></i> Import All</a>
+    <form action="copysfaq.php" method="post">
+        <input type="hidden" name="op" value="import_faq">
+        <input type="hidden" name="categoryid" value="<{$categoryid|default:''}>">
+        <{$token_html|default:''}>
+        <button type="submit" class="btn btn-lg btn-info"><i class="fa fa-cloud-download" aria-hidden="true"></i> Import All</button>
+    </form>
 </div>
 <div class="clearfix"></div>
 

@@ -7,7 +7,7 @@
       <script type='text/javascript'>
         $(document).ready(function(){
             $('#sort').sortable({ opacity: 0.6, cursor: 'move', update: function() {
-                var order = $(this).sortable('serialize');
+                var order = $(this).sortable('serialize') + '&XOOPS_TOKEN_REQUEST=' + encodeURIComponent('<{$xoops_token|default:''}>');
                 $.post('save_sort.php', order, function(theResponse){
                     $('#save_msg').html(theResponse);
                 });
@@ -30,8 +30,8 @@
         <{foreach from=$all_content item=faq}>
           <tr id='tr_<{$faq.fcsn}>'>
             <td><img src='<{$xoops_url}>/modules/tadtools/treeTable/images/updown_s.png' style='cursor: s-resize;margin:0px 4px;' alt='' title=''><{$faq.sort}></td>
-            <td><{$faq.title}></td>
-            <td><{$faq.description}></td>
+            <td><{$faq.title|escape:'html'}></td>
+            <td><{$faq.description|escape:'html'}></td>
             <td><{$faq.faq_read}></td>
             <td><{$faq.faq_edit}></td>
             <td>
@@ -50,11 +50,11 @@
         <div class="row">
           <div class="col-sm-9">
             <div class="form-group row mb-3">
-              <label class="col-sm-2 col-form-label text-sm-right text-sm-end control-label">
+              <label class="col-sm-2 col-form-label text-sm-right text-sm-end control-label" for="cate_title">
                 <{$smarty.const._MA_TADFAQ_TITLE}>
               </label>
               <div class="col-sm-10">
-                <input type="text" name="title" value="<{$title|default:''}>" class="form-control">
+                <input type="text" name="title" id="cate_title" value="<{$title|default:''|escape:'html'}>" class="form-control">
               </div>
             </div>
 
@@ -80,6 +80,7 @@
             <div class="row text-center">
               <input type="hidden" name="fcsn" value="<{$fcsn|default:''}>">
               <input type="hidden" name="op" value="<{$op|default:''}>">
+              <{$token_html|default:''}>
               <button type="submit" class="btn btn-primary"><i class="fa fa-floppy-disk" aria-hidden="true"></i> <{$smarty.const._TAD_SAVE}></button>
             </div>
           </div>

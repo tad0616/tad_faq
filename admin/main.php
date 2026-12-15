@@ -1,9 +1,9 @@
 <?php
 use Xmf\Request;
+use XoopsModules\Tadtools\AccessibilityFixer;
 use XoopsModules\Tadtools\CkEditor;
 use XoopsModules\Tadtools\SweetAlert;
 use XoopsModules\Tadtools\Utility;
-use XoopsModules\Tadtools\Wcag;
 /*-----------引入檔案區--------------*/
 $GLOBALS['xoopsOption']['template_main'] = 'tad_faq_admin.tpl';
 require_once __DIR__ . '/header.php';
@@ -13,6 +13,13 @@ require_once dirname(__DIR__) . '/function.php';
 $op   = Request::getString('op');
 $fcsn = Request::getInt('fcsn');
 $fqsn = Request::getInt('fqsn');
+
+// 寫入類操作只接受 POST，並驗證 XOOPS Token
+if (in_array($op, ['insert_tad_faq_cate', 'delete_tad_faq_cate', 'update_tad_faq_cate'], true)) {
+    if ('POST' !== Request::getMethod() || !$GLOBALS['xoopsSecurity']->check()) {
+        redirect_header('main.php', 3, implode('<br>', $GLOBALS['xoopsSecurity']->getErrors()) ?: _TAD_PERMISSION_DENIED);
+    }
+}
 
 switch ($op) {
     //新增資料
@@ -120,6 +127,7 @@ function tad_faq_cate_form($fcsn = '')
     $xoopsTpl->assign('op', $op);
     $xoopsTpl->assign('faq_read_group', $faq_read_group);
     $xoopsTpl->assign('faq_edit_group', $faq_edit_group);
+    $xoopsTpl->assign('token_html', $GLOBALS['xoopsSecurity']->getTokenHTML());
 }
 
 //列出所有tad_faq_cate資料
@@ -127,8 +135,12 @@ function list_tad_faq_cate()
 {
     global $xoopsDB, $xoopsTpl;
 
-    $SweetAlert = new SweetAlert();
-    $SweetAlert->render("delete_tad_faq_cate_func", "main.php?op=delete_tad_faq_cate&fcsn=", 'fcsn');
+    // 刪除以 POST 送出，Token 放在 POST 內容
+    $token              = $GLOBALS['xoopsSecurity']->createToken();
+    $SweetAlert         = new SweetAlert();
+    $SweetAlert->method = 'post';
+    $SweetAlert->render('delete_tad_faq_cate_func', "main.php?op=delete_tad_faq_cate&XOOPS_TOKEN_REQUEST={$token}&fcsn=", 'fcsn');
+    $xoopsTpl->assign('xoops_token', $token);
 
     $sql    = 'SELECT * FROM `' . $xoopsDB->prefix('tad_faq_cate') . '` ORDER BY `sort`';
     $result = Utility::query($sql) or Utility::web_error($sql, __FILE__, __LINE__);
@@ -142,7 +154,7 @@ function list_tad_faq_cate()
         $data[$i]['fcsn']        = $fcsn;
         $data[$i]['of_fcsn']     = $of_fcsn;
         $data[$i]['title']       = $title;
-        $data[$i]['description'] = strip_tags($description);
+        $data[$i]['description'] = html_entity_decode(strip_tags((string) $description), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $data[$i]['sort']        = $sort;
         $data[$i]['cate_pic']    = $cate_pic;
         $data[$i]['faq_read']    = implode(' , ', $faq_read);
@@ -159,12 +171,14 @@ function update_tad_faq_cate($fcsn = 0)
 {
     global $xoopsDB;
 
-    $description = Wcag::amend($_POST['description']);
+    $description = AccessibilityFixer::of(Request::getText('description', '', 'POST'));
     $sql         = 'UPDATE `' . $xoopsDB->prefix('tad_faq_cate') . '` SET `of_fcsn` = ?, `title` = ?, `description` = ?, `cate_pic` = ? WHERE `fcsn` = ?';
-    Utility::query($sql, 'isssi', [(int) $_POST['of_fcsn'], (string) $_POST['title'], (string) $description, (string) $_POST['cate_pic'], (int) $fcsn]) or Utility::web_error($sql, __FILE__, __LINE__, true);
+    Utility::query($sql, 'isssi', [Request::getInt('of_fcsn', 0, 'POST'), Request::getString('title', '', 'POST'), (string) $description, Request::getString('cate_pic', '', 'POST'), (int) $fcsn]) or Utility::web_error($sql, __FILE__, __LINE__, true);
 
-    $faq_read = empty($_POST['faq_read']) ? [1, 2, 3] : $_POST['faq_read'];
-    $faq_edit = empty($_POST['faq_edit']) ? [1] : $_POST['faq_edit'];
+    $faq_read = Request::getArray('faq_read', [], 'POST');
+    $faq_edit = Request::getArray('faq_edit', [], 'POST');
+    $faq_read = empty($faq_read) ? [1, 2, 3] : array_map('intval', $faq_read);
+    $faq_edit = empty($faq_edit) ? [1] : array_map('intval', $faq_edit);
 
     //寫入權限
     Utility::save_perm($faq_read, $fcsn, 'faq_read');
@@ -186,8 +200,8 @@ function get_max_sort()
 {
     global $xoopsDB;
     $sql    = 'SELECT MAX(`sort`) FROM `' . $xoopsDB->prefix('tad_faq_cate') . '` WHERE `of_fcsn`=?';
-    $result = Utility::query($sql, 's', ['']) or Utility::web_error($sql, __FILE__, __LINE__);
+    $result = Utility::query($sql, 'i', [0]) or Utility::web_error($sql, __FILE__, __LINE__);
 
     list($sort) = $xoopsDB->fetchRow($result);
-    return ++$sort;
+    return (int) $sort + 1;
 }

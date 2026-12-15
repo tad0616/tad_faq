@@ -50,13 +50,22 @@ a.unable:hover {
 }
 
 /* 鍵盤焦點提示 */
-.faq_title:focus-visible,
-.btn:focus-visible,
-.form-control:focus-visible {
+.faq_title:focus-visible {
   outline: none !important;
   box-shadow: none !important;
   position: relative;
   overflow: visible !important;
+  z-index: 100;
+}
+
+/* 一般按鈕與輸入框保留明顯的鍵盤焦點框（WCAG 2.4.7） */
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+  outline: 3px solid #0654a3 !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #ffffff !important;
+  position: relative;
   z-index: 100;
 }
 

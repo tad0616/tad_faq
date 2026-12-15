@@ -18,3 +18,5 @@ define('_MD_TADFAQ_NO_ACCESS_POWER', 'Access deny!');
 define('_MD_TADFAQ_ALL_FAQ', 'List of Frequently Asked Questions');
 define('_MD_TADFAQ_CHANGE_CATE', 'Switching Categories');
 define('_MD_TADFAQ_SELECT_CATE', 'Please select a category');
+define('_MD_TADFAQ_CLOSE', 'Close answer');
+define('_MD_TADFAQ_COUNTER', 'Views');

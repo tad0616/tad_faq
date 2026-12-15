@@ -5,7 +5,7 @@ global $xoopsConfig;
 //---模組基本資訊---//
 $modversion['name'] = _MI_TADFAQ_NAME;
 // $modversion['version'] = 3.0;
-$modversion['version'] = $_SESSION['xoops_version'] >= 20511 ? '4.0.0-Stable' : '4.0';
+$modversion['version'] = ($_SESSION['xoops_version'] ?? 0) >= 20511 ? '4.1.0-Stable' : '4.1';
 $modversion['description'] = _MI_TADFAQ_DESC;
 $modversion['author'] = _MI_TADFAQ_AUTHOR;
 $modversion['credits'] = _MI_TADFAQ_CREDITS;
@@ -22,8 +22,8 @@ $modversion['module_website_name'] = _MI_TAD_WEB;
 $modversion['module_status'] = 'release';
 $modversion['author_website_url'] = 'https://tad0616.net/';
 $modversion['author_website_name'] = _MI_TAD_WEB;
-$modversion['min_php'] = 5.4;
-$modversion['min_xoops'] = '2.5.10';
+$modversion['min_php'] = '8.3';
+$modversion['min_xoops'] = '2.5.11';
 
 //---paypal資訊---//
 $modversion['paypal'] = [

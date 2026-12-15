@@ -2,6 +2,8 @@
 
 namespace XoopsModules\Tad_faq;
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Tadtools\Utility;
 
 /*
@@ -32,7 +34,8 @@ class Update
     {
         global $xoopsDB;
         $sql = 'SELECT count(`counter`) FROM ' . $xoopsDB->prefix('tad_faq_content');
-        $result = Utility::query($sql);
+        // 欄位不存在時要回傳 false，不可拋出例外
+        $result = Utility::query($sql, '', [], false);
         if (empty($result)) {
             return false;
         }
@@ -54,8 +57,8 @@ class Update
     {
         global $xoopsDB;
         $sql = "SELECT DATA_TYPE FROM INFORMATION_SCHEMA.COLUMNS
-        WHERE table_name = '" . $xoopsDB->prefix('tad_faq_content') . "' AND COLUMN_NAME = 'uid'";
-        $result = Utility::query($sql);
+        WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = 'uid'";
+        $result = Utility::query($sql, 's', [$xoopsDB->prefix('tad_faq_content')]);
         list($type) = $xoopsDB->fetchRow($result);
         if ('smallint' === $type) {
             return true;
@@ -94,19 +97,19 @@ class Update
         $result = Utility::query($sql);
         while (list($bid, $show_func, $template) = $xoopsDB->fetchRow($result)) {
             //假如現有的區塊和樣板對不上就刪掉
-            if ($template != $tpl_file_arr[$show_func]) {
-                $sql = 'DELETE FROM ' . $xoopsDB->prefix('newblocks') . " WHERE bid='{$bid}'";
+            if (!isset($tpl_file_arr[$show_func]) || $template != $tpl_file_arr[$show_func]) {
+                $sql = 'DELETE FROM ' . $xoopsDB->prefix('newblocks') . ' WHERE `bid`=?';
                 Utility::query($sql, 'i', [$bid]) or Utility::web_error($sql, __FILE__, __LINE__);
 
                 //連同樣板以及樣板實體檔案也要刪掉
-                $sql = 'DELETE FROM ' . $xoopsDB->prefix('tplfile') . ' AS a
+                $sql = 'DELETE a, b FROM ' . $xoopsDB->prefix('tplfile') . ' AS a
                     LEFT JOIN ' . $xoopsDB->prefix('tplsource') . "  AS b ON a.tpl_id=b.tpl_id
                     WHERE a.tpl_refid=? AND a.tpl_module='tad_faq' AND a.tpl_type='block'";
                 Utility::query($sql, 'i', [$bid]) or Utility::web_error($sql, __FILE__, __LINE__);
             } else {
                 $sql = 'UPDATE ' . $xoopsDB->prefix('tplfile') . "
                 SET `tpl_file`=? , `tpl_desc`=?
-                WHERE `tpl_refid`=?";
+                WHERE `tpl_refid`=? AND `tpl_module`='tad_faq' AND `tpl_type`='block'";
                 Utility::query($sql, 'ssi', [$template, $tpl_desc_arr[$show_func], $bid]) or Utility::web_error($sql, __FILE__, __LINE__);
             }
         }

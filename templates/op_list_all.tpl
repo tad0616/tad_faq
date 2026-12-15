@@ -1,6 +1,6 @@
 <div class="row">
     <div class="col-sm-6">
-        <h2><{$module_title|default:''}></h2>
+        <h2><{$module_title|default:''|escape:'html'}></h2>
     </div>
     <div class="col-sm-6 text-right text-end">
         <{if $smarty.session.tad_faq_adm|default:false || $edit_power|default:false}>
@@ -13,7 +13,7 @@
     <{if $data.counter|default:false}>
     <div class="well card card-body bg-light m-1">
         <a href="index.php?fcsn=<{$data.fcsn}>" class="text-left text-start">
-        <{$data.title}>
+        <{$data.title|escape:'html'}>
         <span class="badge badge-primary bg-primary"><{$data.num}></span>
         </a>
     </div>

@@ -3,7 +3,7 @@
     <{foreach from=$block.content item=faq}>
         <li>
             <img src="<{$xoops_url}>/modules/tad_faq/images/comment_edit.png" alt="" style="margin: 4px;">
-            <a href="<{$xoops_url}>/modules/tad_faq/index.php?fcsn=<{$faq.fcsn}>"><{$faq.title}> <{$faq.num}></a>
+            <a href="<{$xoops_url}>/modules/tad_faq/index.php?fcsn=<{$faq.fcsn}>"><{$faq.title|escape:'html'}> <{$faq.num}></a>
         </li>
     <{/foreach}>
     </ol>

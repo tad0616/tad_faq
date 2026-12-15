@@ -11,6 +11,13 @@ $op = Request::getString('op');
 $fcsn = Request::getInt('fcsn');
 $categoryid = Request::getInt('categoryid');
 
+// 複製與匯入會寫入資料，只接受 POST 並驗證 XOOPS Token
+if (in_array($op, ['copyfaq', 'import_faq'], true)) {
+    if ('POST' !== Request::getMethod() || !$GLOBALS['xoopsSecurity']->check()) {
+        redirect_header('copysfaq.php', 3, _TAD_PERMISSION_DENIED);
+    }
+}
+
 switch ($op) {
 
     case 'copyfaq':
@@ -37,6 +44,7 @@ switch ($op) {
 
 /*-----------秀出結果區--------------*/
 $xoopsTpl->assign('now_op', $op);
+$xoopsTpl->assign('token_html', $GLOBALS['xoopsSecurity']->getTokenHTML());
 $xoTheme->addStylesheet('modules/tadtools/css/my-input.css');
 require_once __DIR__ . '/footer.php';
 
@@ -102,8 +110,6 @@ function list_smartfaq()
     }
 
     $xoopsTpl->assign('all_content', $all_content);
-    $xoopsTpl->assign('add_button', $add_button);
-    $xoopsTpl->assign('bar', $bar);
 }
 
 function get_faq_number($categoryid = '')
@@ -203,7 +209,9 @@ function listfaq($categoryid = '')
     // 執行查詢
     $result = Utility::query($sql, $type, $params) or redirect_header('index.php', 3, $sql);
 
-    while (false !== ($all = $xoopsDB->fetchArray($result))) {
+    $all_content = [];
+    $i = 0;
+    while ($all = $xoopsDB->fetchArray($result)) {
         foreach ($all as $k => $v) {
             $$k = $v;
             $all_content[$i][$k] = $v;

@@ -1,4 +1,5 @@
 <?php
+use Xmf\Request;
 use XoopsModules\Tadtools\Utility;
 require_once dirname(dirname(__DIR__)) . '/mainfile.php';
 
@@ -6,12 +7,17 @@ require_once dirname(dirname(__DIR__)) . '/mainfile.php';
 header('HTTP/1.1 200 OK');
 $xoopsLogger->activated = false;
 
-$sn = (int) $_POST['sn'];
+$sn = Request::getInt('sn', 0, 'POST');
 
-$sql = 'SELECT `counter` FROM `' . $xoopsDB->prefix('tad_faq_content') . '` WHERE `fqsn`=?';
+$sql = 'SELECT `counter`, `fcsn` FROM `' . $xoopsDB->prefix('tad_faq_content') . '` WHERE `fqsn`=? AND `enable`=\'1\'';
 $result = Utility::query($sql, 'i', [$sn]) or Utility::web_error($sql, __FILE__, __LINE__);
 
-list($counter) = $xoopsDB->fetchRow($result);
+$row = $xoopsDB->fetchRow($result);
+// 查無資料或沒有該分類讀取權限時不回傳也不累加
+if (empty($row) || !Utility::power_chk('faq_read', $row[1], '', true, 'tad_faq')) {
+    exit;
+}
+$counter = (int) $row[0];
 
 if (!isset($_SESSION['ok_sn']) || !in_array($sn, $_SESSION['ok_sn'])) {
     $counter++;

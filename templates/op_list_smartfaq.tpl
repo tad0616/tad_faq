@@ -6,7 +6,11 @@
       <h1><{$smarty.const._MA_TADFAQ_NO_SFAQ}></h1>
     </div>
   <{else}>
-    <a href="copysfaq.php?op=copyfaq" class="btn btn-lg btn-info pull-right float-right pull-end"><i class="fa fa-file" aria-hidden="true"></i> copy all</a>
+    <form action="copysfaq.php" method="post" class="pull-right float-right pull-end">
+      <input type="hidden" name="op" value="copyfaq">
+      <{$token_html|default:''}>
+      <button type="submit" class="btn btn-lg btn-info"><i class="fa fa-file" aria-hidden="true"></i> copy all</button>
+    </form>
     <table class="table table-striped table-bordered table-hover">
     <thead>
     <tr>
@@ -32,8 +36,8 @@
       <td><a href="copysfaq.php?op=delsfaq&categoryid=<{$faq.categoryid}>" class="btn btn-danger d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;" aria-label="<{$smarty.const._TAD_DEL}>"><i class="fa fa-trash" aria-hidden="true"></i></a></td>
       <td><{$faq.categoryid}></td>
       <td><{$faq.parentid}></td>
-      <td><{$faq.name}></td>
-      <td><{$faq.description}></td>
+      <td><{$faq.name|escape:'html'}></td>
+      <td><{$faq.description|escape:'html'}></td>
       <td><{$faq.total}></td>
       <td><{$faq.weight}></td>
       <td><{$faq.created}></td>
@@ -43,7 +47,12 @@
         <{elseif $faq.exist > 0}>
           <a href="copysfaq.php?op=listfaq&categoryid=<{$faq.categoryid}>" class="btn <{if $faq.exist > 0 and $faq.faq_number==0}>btn-danger<{else}>btn-info<{/if}> d-inline-flex align-items-center justify-content-center" style="min-width: 44px; min-height: 44px;"><{$faq.exist}> FAQs</a>
         <{else}>
-          <a href="copysfaq.php?op=copyfaq&categoryid=<{$faq.categoryid}>" class="btn btn-primary d-inline-flex align-items-center justify-content-center" style="min-width: 44px; min-height: 44px;">copy</a>
+          <form action="copysfaq.php" method="post" class="d-inline">
+            <input type="hidden" name="op" value="copyfaq">
+            <input type="hidden" name="categoryid" value="<{$faq.categoryid}>">
+            <{$token_html|default:''}>
+            <button type="submit" class="btn btn-primary d-inline-flex align-items-center justify-content-center" style="min-width: 44px; min-height: 44px;">copy</button>
+          </form>
         <{/if}>
       </td>
       <td><{$faq.faq_number}></td>
@@ -54,12 +63,6 @@
 
     </tbody>
 
-    <tr>
-      <td colspan=6 class='bar'>
-      <{$add_button|default:''}>
-      <{$bar|default:''}>
-      </td>
-    </tr>
     </table>
   <{/if}>
 </div>
