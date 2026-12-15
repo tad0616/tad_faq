@@ -12,26 +12,25 @@ $(document).ready(function(){
 
     $(".faq_content").hide();
 
-    $(".faq_title").on('click', function (e) {
+    $(".faq_title").on('click', function () {
         let fqsn = $(this).data("sn");
         let content_id = "#faq_ans_" + fqsn;
         let $this = $(this);
+        let $item = $this.closest('.mod-faq-item');
         let isExpanded = $this.attr('aria-expanded') === 'true';
 
         // 立即切換狀態以符合實際動作
         $this.attr('aria-expanded', !isExpanded);
+        $item.toggleClass('is-open', !isExpanded);
 
-        $(content_id).slideToggle(function() {
+        $(content_id).slideToggle(200, function() {
             let isVisible = $(this).is(':visible');
             if (isVisible) {
-                $(this).css("background-color", "#F4F9EA");
                 $.post("ajax.php", { sn: fqsn }, function(data) {
                     if (data !== '') {
                         $("#counter_" + fqsn).text(data);
                     }
                 });
-            } else {
-                $(this).css("background-color", "white");
             }
         });
     });
@@ -44,78 +43,99 @@ $(document).ready(function(){
 });
 </script>
 
-<{if $cates|is_array && $cates|@count > 0}>
-    <div class="alert alert-info">
-        <div class="input-group">
-            <label class="input-group-text" for="fcsn_select"><{$smarty.const._MD_TADFAQ_CHANGE_CATE}></label>
+<div class="mod-page-header">
+    <div class="mod-page-title-wrap">
+        <h2 class="mod-page-title"><{$cate_title|default:''|escape:'html'}></h2>
+        <span class="mod-badge-soft"><{$faq_count|default:0}></span>
+    </div>
+    <div class="mod-page-actions">
+        <a href="index.php" class="btn btn-outline-dark">
+            <i class="fa fa-list" aria-hidden="true"></i> <{$smarty.const._MD_TADFAQ_ALL_FAQ}>
+        </a>
+        <{if $smarty.session.tad_faq_adm|default:false || $faq_edit_power|default:false}>
+            <a href="index.php?op=tad_faq_content_form&amp;fcsn=<{$fcsn|default:''}>" class="btn btn-mod-primary">
+                <i class="fa fa-plus" aria-hidden="true"></i> <{$smarty.const._TAD_ADD}>
+            </a>
+        <{/if}>
+    </div>
+</div>
+
+<{if $has_cates|default:false}>
+    <div class="mod-panel">
+        <div class="mod-cate-switcher">
+            <label for="fcsn_select"><i class="fa fa-folder-open" aria-hidden="true"></i> <{$smarty.const._MD_TADFAQ_CHANGE_CATE}></label>
             <select id="fcsn_select" class="form-select" title="<{$smarty.const._MD_TADFAQ_SELECT_CATE}>">
             <{foreach from=$cates key=of_fcsn item=of_fcsn_cate}>
-                <{foreach from=$of_fcsn_cate key=fcsn item=cate}>
-                    <option value="<{$fcsn|default:''}>" <{if $smarty.get.fcsn|default:'' == $fcsn}>selected<{/if}>><{$cate.title|escape:'html'}></option>
+                <{foreach from=$of_fcsn_cate key=cate_fcsn item=cate}>
+                    <option value="<{$cate_fcsn|default:''}>" <{if $fcsn|default:'' == $cate_fcsn}>selected<{/if}>><{$cate.title|escape:'html'}></option>
                 <{/foreach}>
             <{/foreach}>
             </select>
-            <button type="button" class="btn btn-primary" onclick="location.href='index.php?fcsn='+$('#fcsn_select').val()"><{$smarty.const._TAD_GO|default:'GO'}></button>
+            <button type="button" class="btn btn-mod-primary" onclick="location.href='index.php?fcsn='+$('#fcsn_select').val()"><{$smarty.const._TAD_GO|default:'GO'}></button>
         </div>
-
     </div>
 <{/if}>
 
-<h2><{$cate_title|default:''|escape:'html'}></h2>
-
-<{if $smarty.session.tad_faq_adm|default:false || $faq_edit_power|default:false}>
-    <a href="index.php?op=tad_faq_content_form&fcsn=<{$fcsn|default:''}>" class="btn btn-primary"><i class="fa fa-plus" aria-hidden="true"></i> <{$smarty.const._TAD_ADD}></a>
-<{/if}>
-
 <{assign var="n" value=1}>
-<div id="sort">
+<div id="sort" class="mod-faq-list">
 <{foreach from=$faq item=data}>
     <{if $data.enable|default:false || $smarty.session.tad_faq_adm|default:false || $edit_power|default:false}>
-    <div class="faq-item" id="tr_<{$data.fqsn}>">
-        <div class="card card-body bg-light m-1 p-0 overflow-hidden">
-            <div class="row g-0 align-items-center">
-                <div class="col-sm-10">
-                    <button type="button" class="faq_title btn btn-link text-start w-100 p-3 text-decoration-none border-0"
-                        style="color: inherit; display: block; background: transparent;"
-                        id="faq_title_<{$data.fqsn}>"
-                        data-sn="<{$data.fqsn}>"
-                        aria-expanded="false"
-                        aria-controls="faq_ans_<{$data.fqsn}>">
-
-                        <{if $data.enable=="1"}>
-                        <{$n|default:''}>.
+    <div class="faq-item mod-faq-item<{if $data.enable!='1'}> is-disabled<{/if}>" id="tr_<{$data.fqsn}>">
+        <div class="mod-faq-header">
+            <button type="button" class="faq_title"
+                id="faq_title_<{$data.fqsn}>"
+                data-sn="<{$data.fqsn}>"
+                aria-expanded="false"
+                aria-controls="faq_ans_<{$data.fqsn}>">
+                <span class="mod-faq-title-main">
+                    <{if $data.enable=="1"}>
+                        <span class="mod-faq-num">Q<{$n|default:''}></span>
                         <{assign var="n" value=$n+1}>
-                        <{else}>
-                        ?.
-                        <{/if}>
-                        <{$data.title|escape:'html'}>
-                    </button>
-                </div>
-
-                <div class="col-sm-2 text-end p-2 d-flex justify-content-end align-items-center">
-                    <{if $smarty.session.tad_faq_adm|default:false || $edit_power|default:false}>
-                        <form action="index.php" method="post" class="m-0">
-                            <input type="hidden" name="op" value="update_status">
-                            <input type="hidden" name="fcsn" value="<{$fcsn|default:''}>">
-                            <input type="hidden" name="fqsn" value="<{$data.fqsn}>">
-                            <input type="hidden" name="enable" value="<{$data.update_enable}>">
-                            <input type="hidden" name="XOOPS_TOKEN_REQUEST" value="<{$xoops_token|default:''}>">
-                            <button type="submit" class="btn btn-info m-1 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;" title="<{$data.enable_txt}>" aria-label="<{$data.enable_txt}>：<{$data.title|escape:'html'}>"><i class="fa fa-power-off " aria-hidden="true"></i></button>
-                        </form>
-                        <{if $data.enable!="1"}>
-                        <button type="button" onclick="delete_tad_faq_content_func(<{$data.fqsn}>);" class="btn btn-danger m-1 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;" title="<{$smarty.const._TAD_DEL}>" aria-label="<{$smarty.const._TAD_DEL}>：<{$data.title|escape:'html'}>"><i class="fa fa-trash" aria-hidden="true"></i></button>
-                        <{/if}>
-                        <a href="index.php?op=tad_faq_content_form&fqsn=<{$data.fqsn}>" class="btn btn-warning m-1 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;" title="<{$smarty.const._TAD_EDIT}>" aria-label="<{$smarty.const._TAD_EDIT}>：<{$data.title|escape:'html'}>"><i class="fa fa-pencil" aria-hidden="true"></i></a>
+                    <{else}>
+                        <span class="mod-faq-num">?</span>
                     <{/if}>
-                    <span class="badge bg-dark me-2" style="font-size: 1rem; padding: 0.5rem;"><span class="visually-hidden"><{$smarty.const._MD_TADFAQ_COUNTER}>：</span><span id="counter_<{$data.fqsn}>"><{$data.counter}></span></span>
-                </div>
+                    <span><{$data.title|escape:'html'}></span>
+                </span>
+                <i class="fa fa-chevron-down mod-faq-chevron" aria-hidden="true"></i>
+            </button>
+
+            <div class="mod-faq-meta">
+                <{if $data.enable!="1"}>
+                    <span class="mod-badge-disabled"><{$smarty.const._MD_TADFAQ_FAQ_UNABLE}></span>
+                <{/if}>
+                <span class="mod-faq-counter" title="<{$smarty.const._MD_TADFAQ_COUNTER}>">
+                    <i class="fa fa-eye" aria-hidden="true"></i>
+                    <span class="visually-hidden"><{$smarty.const._MD_TADFAQ_COUNTER}>：</span>
+                    <span id="counter_<{$data.fqsn}>"><{$data.counter}></span>
+                </span>
+
+                <{if $smarty.session.tad_faq_adm|default:false || $edit_power|default:false}>
+                    <form action="index.php" method="post" class="m-0">
+                        <input type="hidden" name="op" value="update_status">
+                        <input type="hidden" name="fcsn" value="<{$fcsn|default:''}>">
+                        <input type="hidden" name="fqsn" value="<{$data.fqsn}>">
+                        <input type="hidden" name="enable" value="<{$data.update_enable}>">
+                        <input type="hidden" name="XOOPS_TOKEN_REQUEST" value="<{$xoops_token|default:''}>">
+                        <button type="submit" class="btn btn-icon <{if $data.enable=='1'}>btn-mod-outline<{else}>btn-success<{/if}>" title="<{$data.enable_txt}>" aria-label="<{$data.enable_txt}>：<{$data.title|escape:'html'}>">
+                            <i class="fa fa-power-off" aria-hidden="true"></i>
+                        </button>
+                    </form>
+                    <a href="index.php?op=tad_faq_content_form&amp;fqsn=<{$data.fqsn}>" class="btn btn-icon btn-warning" title="<{$smarty.const._TAD_EDIT}>" aria-label="<{$smarty.const._TAD_EDIT}>：<{$data.title|escape:'html'}>">
+                        <i class="fa fa-pencil" aria-hidden="true"></i>
+                    </a>
+                    <{if $data.enable!="1"}>
+                        <button type="button" onclick="delete_tad_faq_content_func(<{$data.fqsn}>);" class="btn btn-icon btn-danger" title="<{$smarty.const._TAD_DEL}>" aria-label="<{$smarty.const._TAD_DEL}>：<{$data.title|escape:'html'}>">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                        </button>
+                    <{/if}>
+                <{/if}>
             </div>
         </div>
 
-        <div id="faq_ans_<{$data.fqsn}>" class="card card-body m-1 faq_content" style="line-height: 1.8; display: none;">
+        <div id="faq_ans_<{$data.fqsn}>" class="faq_content" style="display: none;">
             <{$data.content}>
-            <div class="text-end mt-2">
-                <button type="button" class="faq_close btn btn-sm btn-light border" data-sn="<{$data.fqsn}>">
+            <div class="mod-faq-answer-footer">
+                <button type="button" class="faq_close btn btn-outline-dark" data-sn="<{$data.fqsn}>">
                     <i class="fa fa-times" aria-hidden="true"></i> <{$smarty.const._MD_TADFAQ_CLOSE}>
                 </button>
             </div>
@@ -124,4 +144,4 @@ $(document).ready(function(){
     <{/if}>
 <{/foreach}>
 </div>
-<div id="save_msg" role="status" aria-live="polite"></div>
+<div id="save_msg" class="mt-2" role="status" aria-live="polite"></div>

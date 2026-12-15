@@ -18,6 +18,7 @@ Tad FAQ 4.1 (released on 2026-12-16)
 16. Use auto-increment IDs for SmartFAQ import to prevent overwriting existing data and remove invalid link
 17. Cascade delete associated FAQs and group permissions when deleting a category
 18. Update frontend and backend templates to Bootstrap 5 and remove obsolete jQuery UI options
+19. Enhance frontend and backend UI layout with high-contrast accessible styling and clean borderless design
 
 Tad FAQ 4.0 (released on 2024-12-12)
 ====================================

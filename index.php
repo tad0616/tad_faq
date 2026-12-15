@@ -63,7 +63,8 @@ switch ($op) {
 
 $xoopsTpl->assign('now_op', $op);
 $xoopsTpl->assign('toolbar', Utility::toolbar_bootstrap($interface_menu, false, $interface_icon));
-$xoTheme->addStylesheet('modules/tad_faq/css/module.css?t=20261215');
+$css_ver = @filemtime(__DIR__ . '/css/module.css') ?: time();
+$xoTheme->addStylesheet('modules/tad_faq/css/module.css?v=' . $css_ver);
 
 require_once XOOPS_ROOT_PATH . '/footer.php';
 
@@ -129,7 +130,15 @@ function list_all()
         $i++;
     }
 
+    $visible_cate_count = 0;
+    foreach ($data as $item) {
+        if (!empty($item['counter'])) {
+            $visible_cate_count++;
+        }
+    }
+
     $xoopsTpl->assign('faq', $data);
+    $xoopsTpl->assign('cate_count', $visible_cate_count);
     $xoopsTpl->assign('module_title', $xoopsModuleConfig['module_title']);
 }
 
@@ -181,9 +190,18 @@ function list_faq($fcsn = '')
         $i++;
     }
 
+    $visible_faq_count = 0;
+    foreach ($faq as $item) {
+        if (!empty($item['enable']) || !empty($_SESSION['tad_faq_adm']) || $faq_edit_power) {
+            $visible_faq_count++;
+        }
+    }
+
     $xoopsTpl->assign('cates', $cates);
+    $xoopsTpl->assign('has_cates', is_array($cates) && count($cates) > 0);
     $xoopsTpl->assign('cate_title', $cate['title']);
     $xoopsTpl->assign('faq', $faq);
+    $xoopsTpl->assign('faq_count', $visible_faq_count);
     $xoopsTpl->assign('faq_edit_power', $faq_edit_power);
     $xoopsTpl->assign('edit_power', $faq_edit_power);
     $xoopsTpl->assign('xoops_token', $token);
@@ -273,6 +291,7 @@ function tad_faq_content_form($fcsn = '', $fqsn = '')
     $op = (empty($fqsn)) ? 'insert_tad_faq_content' : 'update_tad_faq_content';
 
     $xoopsTpl->assign('fqsn', $fqsn);
+    $xoopsTpl->assign('fcsn', $fcsn);
     $xoopsTpl->assign('faq_cate_opt', $faq_cate_opt);
     $xoopsTpl->assign('title', $title);
     $xoopsTpl->assign('editor', $editor);

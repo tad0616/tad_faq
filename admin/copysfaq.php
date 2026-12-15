@@ -1,5 +1,6 @@
 <?php
 use Xmf\Request;
+use XoopsModules\Tadtools\BootstrapTable;
 use XoopsModules\Tadtools\Utility;
 /*-----------引入檔案區--------------*/
 $GLOBALS['xoopsOption']['template_main'] = 'tad_faq_admin.tpl';
@@ -112,7 +113,9 @@ function list_smartfaq()
         $i++;
     }
 
+    BootstrapTable::render(false, false, true);
     $xoopsTpl->assign('all_content', $all_content);
+    $xoopsTpl->assign('item_count', count($all_content));
 }
 
 function get_faq_number($categoryid = '')
@@ -263,8 +266,10 @@ function listfaq($categoryid = '')
         $i++;
     }
 
+    BootstrapTable::render(false, false, true);
     $xoopsTpl->assign('categoryid', $categoryid);
     $xoopsTpl->assign('all_content', $all_content);
+    $xoopsTpl->assign('item_count', count($all_content));
     $xoopsTpl->assign('op', 'listfaq');
 }
 

@@ -164,6 +164,7 @@ function list_tad_faq_cate()
     }
     $xoopsTpl->assign('jquery', Utility::get_jquery(true));
     $xoopsTpl->assign('all_content', $data);
+    $xoopsTpl->assign('cate_count', count($data));
 }
 
 //更新tad_faq_cate某一筆資料
