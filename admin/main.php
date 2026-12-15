@@ -109,12 +109,12 @@ function tad_faq_cate_form($fcsn = '')
 
     //可見群組
     $SelectGroup_name = new \XoopsFormSelectGroup('', 'faq_read', true, $read_group, 6, true);
-    $SelectGroup_name->setExtra("class='span12 form-control'");
+    $SelectGroup_name->setExtra("class='form-select'");
     $faq_read_group = $SelectGroup_name->render();
 
     //可上傳群組
     $SelectGroup_name = new \XoopsFormSelectGroup('', 'faq_edit', true, $post_group, 6, true);
-    $SelectGroup_name->setExtra("class='span12 form-control'");
+    $SelectGroup_name->setExtra("class='form-select'");
     $faq_edit_group = $SelectGroup_name->render();
 
     $CkEditor = new CkEditor('tad_faq', 'description', $description);
@@ -135,11 +135,11 @@ function list_tad_faq_cate()
 {
     global $xoopsDB, $xoopsTpl;
 
-    // 刪除以 POST 送出，Token 放在 POST 內容
+    // 刪除以 POST 送出，Token 放在 POST 內容，並提醒會一併刪除該分類下問答
     $token              = $GLOBALS['xoopsSecurity']->createToken();
     $SweetAlert         = new SweetAlert();
     $SweetAlert->method = 'post';
-    $SweetAlert->render('delete_tad_faq_cate_func', "main.php?op=delete_tad_faq_cate&XOOPS_TOKEN_REQUEST={$token}&fcsn=", 'fcsn');
+    $SweetAlert->render('delete_tad_faq_cate_func', "main.php?op=delete_tad_faq_cate&XOOPS_TOKEN_REQUEST={$token}&fcsn=", 'fcsn', '', _MA_TADFAQ_DEL_CATE_CONFIRM_TEXT);
     $xoopsTpl->assign('xoops_token', $token);
 
     $sql    = 'SELECT * FROM `' . $xoopsDB->prefix('tad_faq_cate') . '` ORDER BY `sort`';
@@ -187,10 +187,25 @@ function update_tad_faq_cate($fcsn = 0)
     return $fcsn;
 }
 
-//刪除tad_faq_cate某筆資料資料
-function delete_tad_faq_cate($fcsn = '')
+//刪除tad_faq_cate某筆資料，並同步清理其下問答與群組權限
+function delete_tad_faq_cate($fcsn = 0)
 {
-    global $xoopsDB;
+    global $xoopsDB, $xoopsModule;
+    $fcsn = (int) $fcsn;
+    if ($fcsn <= 0) {
+        return;
+    }
+
+    // 刪除該分類底下的所有問答
+    $sql = 'DELETE FROM `' . $xoopsDB->prefix('tad_faq_content') . '` WHERE `fcsn`=?';
+    Utility::query($sql, 'i', [$fcsn]) or Utility::web_error($sql, __FILE__, __LINE__);
+
+    // 刪除該分類的群組權限（faq_read、faq_edit）
+    $mid = (int) $xoopsModule->getVar('mid');
+    $sql = 'DELETE FROM `' . $xoopsDB->prefix('group_permission') . "` WHERE `gperm_modid`=? AND `gperm_itemid`=? AND `gperm_name` IN ('faq_read', 'faq_edit')";
+    Utility::query($sql, 'ii', [$mid, $fcsn]) or Utility::web_error($sql, __FILE__, __LINE__);
+
+    // 刪除分類本身
     $sql = 'DELETE FROM `' . $xoopsDB->prefix('tad_faq_cate') . '` WHERE `fcsn`=?';
     Utility::query($sql, 'i', [$fcsn]) or Utility::web_error($sql, __FILE__, __LINE__);
 }

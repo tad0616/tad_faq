@@ -1,4 +1,4 @@
-<div class="pull-right float-right pull-end">
+<div class="float-end mb-2">
     <form action="copysfaq.php" method="post">
         <input type="hidden" name="op" value="import_faq">
         <input type="hidden" name="categoryid" value="<{$categoryid|default:''}>">

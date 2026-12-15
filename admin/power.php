@@ -20,6 +20,7 @@ $xoopsTpl->assign('jquery_path', $jquery_path);
 $sql = 'SELECT `fcsn`, `title` FROM `' . $xoopsDB->prefix('tad_faq_cate') . '`';
 $result = Utility::query($sql) or Utility::web_error($sql, __FILE__, __LINE__);
 
+$item_list = [];
 while (list($fcsn, $title) = $xoopsDB->fetchRow($result)) {
     $item_list[$fcsn] = $title;
 }
@@ -44,6 +45,5 @@ $xoopsTpl->assign('main2', $main2);
 /*-----------秀出結果區--------------*/
 $op = 'grouppermform';
 
-$xoTheme->addScript('modules/tadtools/jqueryCookie/jquery.cookie.js');
 $xoopsTpl->assign('now_op', $op);
 require_once __DIR__ . '/footer.php';

@@ -35,22 +35,21 @@
             <td><{$faq.faq_read}></td>
             <td><{$faq.faq_edit}></td>
             <td>
-              <a href="javascript:delete_tad_faq_cate_func(<{$faq.fcsn}>);" class="btn btn-sm btn-xs btn-danger"><i class="fa fa-trash" aria-hidden="true"></i> <{$smarty.const._TAD_DEL}></a>
-              <a href="main.php?op=tad_faq_cate_form&fcsn=<{$faq.fcsn}>" class="btn btn-sm btn-xs btn-warning"><i class="fa fa-pencil" aria-hidden="true"></i> <{$smarty.const._TAD_EDIT}></a>
+              <a href="javascript:delete_tad_faq_cate_func(<{$faq.fcsn}>);" class="btn btn-sm btn-danger"><i class="fa fa-trash" aria-hidden="true"></i> <{$smarty.const._TAD_DEL}></a>
+              <a href="main.php?op=tad_faq_cate_form&fcsn=<{$faq.fcsn}>" class="btn btn-sm btn-warning"><i class="fa fa-pencil" aria-hidden="true"></i> <{$smarty.const._TAD_EDIT}></a>
             </td>
           </tr>
         <{/foreach}>
         </tbody>
-        <tr>
       </table>
       <{/if}>
 
 
-      <form action="main.php" method="post" id="myForm" enctype="multipart/form-data" class="form-horizontal" role="form">
+      <form action="main.php" method="post" id="myForm" enctype="multipart/form-data">
         <div class="row">
           <div class="col-sm-9">
-            <div class="form-group row mb-3">
-              <label class="col-sm-2 col-form-label text-sm-right text-sm-end control-label" for="cate_title">
+            <div class="row mb-3">
+              <label class="col-sm-2 col-form-label text-sm-end" for="cate_title">
                 <{$smarty.const._MA_TADFAQ_TITLE}>
               </label>
               <div class="col-sm-10">
@@ -58,8 +57,8 @@
               </div>
             </div>
 
-            <div class="form-group row mb-3">
-              <label class="col-sm-2 col-form-label text-sm-right text-sm-end control-label">
+            <div class="row mb-3">
+              <label class="col-sm-2 col-form-label text-sm-end">
                 <{$smarty.const._MA_TADFAQ_CONTENT}>
               </label>
               <div class="col-sm-10">

@@ -1,7 +1,7 @@
 <div class="container-fluid">
   <script type="text/javascript">
     $(document).ready(function() {
-      var $tabs = $("#grouppermform-tabs").tabs({ cookie: { expires: 30 } , collapsible: true});
+      $("#grouppermform-tabs").tabs({ collapsible: true });
     });
   </script>
 

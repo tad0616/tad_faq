@@ -47,19 +47,15 @@ $(document).ready(function(){
 <{if $cates|is_array && $cates|@count > 0}>
     <div class="alert alert-info">
         <div class="input-group">
-            <div class="input-group-prepend input-group-addon">
-                <label class="input-group-text" for="fcsn_select"><{$smarty.const._MD_TADFAQ_CHANGE_CATE}></label>
-            </div>
-            <select id="fcsn_select" class="form-control form-select" title="<{$smarty.const._MD_TADFAQ_SELECT_CATE}>">
+            <label class="input-group-text" for="fcsn_select"><{$smarty.const._MD_TADFAQ_CHANGE_CATE}></label>
+            <select id="fcsn_select" class="form-select" title="<{$smarty.const._MD_TADFAQ_SELECT_CATE}>">
             <{foreach from=$cates key=of_fcsn item=of_fcsn_cate}>
                 <{foreach from=$of_fcsn_cate key=fcsn item=cate}>
                     <option value="<{$fcsn|default:''}>" <{if $smarty.get.fcsn|default:'' == $fcsn}>selected<{/if}>><{$cate.title|escape:'html'}></option>
                 <{/foreach}>
             <{/foreach}>
             </select>
-            <div class="input-group-append input-group-btn">
-                <button type="button" class="btn btn-primary" onclick="location.href='index.php?fcsn='+$('#fcsn_select').val()"><{$smarty.const._TAD_GO|default:'GO'}></button>
-            </div>
+            <button type="button" class="btn btn-primary" onclick="location.href='index.php?fcsn='+$('#fcsn_select').val()"><{$smarty.const._TAD_GO|default:'GO'}></button>
         </div>
 
     </div>
@@ -76,10 +72,10 @@ $(document).ready(function(){
 <{foreach from=$faq item=data}>
     <{if $data.enable|default:false || $smarty.session.tad_faq_adm|default:false || $edit_power|default:false}>
     <div class="faq-item" id="tr_<{$data.fqsn}>">
-        <div class="well card card-body bg-light m-1 p-0 overflow-hidden">
-            <div class="row no-gutters align-items-center">
+        <div class="card card-body bg-light m-1 p-0 overflow-hidden">
+            <div class="row g-0 align-items-center">
                 <div class="col-sm-10">
-                    <button type="button" class="faq_title btn btn-link text-left text-start w-100 p-3 text-decoration-none border-0"
+                    <button type="button" class="faq_title btn btn-link text-start w-100 p-3 text-decoration-none border-0"
                         style="color: inherit; display: block; background: transparent;"
                         id="faq_title_<{$data.fqsn}>"
                         data-sn="<{$data.fqsn}>"
@@ -96,7 +92,7 @@ $(document).ready(function(){
                     </button>
                 </div>
 
-                <div class="col-sm-2 text-right text-end p-2 d-flex justify-content-end align-items-center">
+                <div class="col-sm-2 text-end p-2 d-flex justify-content-end align-items-center">
                     <{if $smarty.session.tad_faq_adm|default:false || $edit_power|default:false}>
                         <form action="index.php" method="post" class="m-0">
                             <input type="hidden" name="op" value="update_status">
@@ -111,14 +107,14 @@ $(document).ready(function(){
                         <{/if}>
                         <a href="index.php?op=tad_faq_content_form&fqsn=<{$data.fqsn}>" class="btn btn-warning m-1 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;" title="<{$smarty.const._TAD_EDIT}>" aria-label="<{$smarty.const._TAD_EDIT}>：<{$data.title|escape:'html'}>"><i class="fa fa-pencil" aria-hidden="true"></i></a>
                     <{/if}>
-                    <span class="badge bg-dark mr-2 me-2" style="font-size: 1rem; padding: 0.5rem;"><span class="visually-hidden"><{$smarty.const._MD_TADFAQ_COUNTER}>：</span><span id="counter_<{$data.fqsn}>"><{$data.counter}></span></span>
+                    <span class="badge bg-dark me-2" style="font-size: 1rem; padding: 0.5rem;"><span class="visually-hidden"><{$smarty.const._MD_TADFAQ_COUNTER}>：</span><span id="counter_<{$data.fqsn}>"><{$data.counter}></span></span>
                 </div>
             </div>
         </div>
 
-        <div id="faq_ans_<{$data.fqsn}>" class="well card card-body m-1 faq_content" style="line-height: 1.8; display: none;">
+        <div id="faq_ans_<{$data.fqsn}>" class="card card-body m-1 faq_content" style="line-height: 1.8; display: none;">
             <{$data.content}>
-            <div class="text-right text-end mt-2">
+            <div class="text-end mt-2">
                 <button type="button" class="faq_close btn btn-sm btn-light border" data-sn="<{$data.fqsn}>">
                     <i class="fa fa-times" aria-hidden="true"></i> <{$smarty.const._MD_TADFAQ_CLOSE}>
                 </button>

@@ -6,7 +6,8 @@
 
 <script type="text/javascript">
     $(document).ready(function(){
-        $('[data-toggle="tooltip"]').tooltip();
-        $('[data-bs-toggle="tooltip"]').tooltip();
+        if (typeof $.fn.tooltip === 'function') {
+            $('[data-bs-toggle="tooltip"]').tooltip();
+        }
     });
 </script>

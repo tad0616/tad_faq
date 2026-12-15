@@ -24,6 +24,15 @@ function xoops_module_update_tad_faq(&$module, $old_version)
     if (Update::chk_uid()) {
         Update::go_update_uid();
     }
+    if (Update::chk_utf8mb4()) {
+        Update::go_update_utf8mb4();
+    }
+    if (Update::chk_int_columns()) {
+        Update::go_update_int_columns();
+    }
+    if (Update::chk_idx_fcsn_sort()) {
+        Update::go_update_idx_fcsn_sort();
+    }
 
     Update::chk_tad_faq_block();
 

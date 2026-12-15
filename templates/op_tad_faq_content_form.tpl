@@ -1,13 +1,13 @@
 <h2><{$smarty.const._MD_TADFAQ_ADD_CONTENT}></h2>
 
-<form action="index.php" method="post" id="myForm" enctype="multipart/form-data" class="form-horizontal" role="form">
-  <div class="form-group row mb-3">
-    <label class="col-sm-1 col-form-label text-sm-right text-sm-end control-label" for="<{if $faq_cate_opt|default:false}>faq_fcsn<{else}>faq_new_cate<{/if}>">
+<form action="index.php" method="post" id="myForm" enctype="multipart/form-data">
+  <div class="row mb-3">
+    <label class="col-sm-1 col-form-label text-sm-end" for="<{if $faq_cate_opt|default:false}>faq_fcsn<{else}>faq_new_cate<{/if}>">
       <{$smarty.const._MD_TADFAQ_CATE_MENU}>
     </label>
     <{if $faq_cate_opt|default:false}>
       <div class="col-sm-3">
-        <select name="fcsn" id="faq_fcsn" size=1 class="form-control form-select">
+        <select name="fcsn" id="faq_fcsn" size=1 class="form-select">
           <{$faq_cate_opt|default:''}>
         </select>
       </div>
@@ -26,21 +26,21 @@
     <{/if}>
   </div>
 
-  <div class="form-group row mb-3">
-    <label class="col-sm-1 col-form-label text-sm-right text-sm-end control-label" for="faq_title">
+  <div class="row mb-3">
+    <label class="col-sm-1 col-form-label text-sm-end" for="faq_title">
       <{$smarty.const._MD_TADFAQ_FAQ_TITLE}>
     </label>
     <div class="col-sm-7">
       <input type="text" name="title" id="faq_title" value="<{$title|default:''|escape:'html'}>" class="form-control" required>
     </div>
     <div class="col-sm-4">
-        <div class="form-check-inline radio-inline">
+        <div class="form-check form-check-inline">
             <label class="form-check-label">
                 <input class="form-check-input" type="radio" name="enable" value="1" <{if $enable=='1'}>checked<{/if}>>
                 <{$smarty.const._MD_TADFAQ_FAQ_ENABLE}>
             </label>
         </div>
-        <div class="form-check-inline radio-inline">
+        <div class="form-check form-check-inline">
             <label class="form-check-label">
                 <input class="form-check-input" type="radio" name="enable" value="0" <{if $enable=='0'}>checked<{/if}>>
                 <{$smarty.const._MD_TADFAQ_FAQ_UNABLE}>
@@ -49,8 +49,8 @@
     </div>
   </div>
 
-  <div class="form-group row mb-3">
-    <label class="col-sm-1 col-form-label text-sm-right text-sm-end control-label">
+  <div class="row mb-3">
+    <label class="col-sm-1 col-form-label text-sm-end">
       <{$smarty.const._MD_TADFAQ_CONTENT}>
     </label>
     <div class="col-sm-11">

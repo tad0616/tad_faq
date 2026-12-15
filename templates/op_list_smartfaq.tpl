@@ -2,11 +2,11 @@
 
   <{if $show_error=='1'}>
     <{$error|default:''}>
-    <div class="jumbotron bg-light p-5 rounded-lg m-3">
+    <div class="bg-light p-5 rounded-3 m-3">
       <h1><{$smarty.const._MA_TADFAQ_NO_SFAQ}></h1>
     </div>
   <{else}>
-    <form action="copysfaq.php" method="post" class="pull-right float-right pull-end">
+    <form action="copysfaq.php" method="post" class="float-end mb-2">
       <input type="hidden" name="op" value="copyfaq">
       <{$token_html|default:''}>
       <button type="submit" class="btn btn-lg btn-info"><i class="fa fa-file" aria-hidden="true"></i> copy all</button>
@@ -15,7 +15,6 @@
     <thead>
     <tr>
       <th scope="col">#</th>
-      <th scope="col">Function</th>
       <th scope="col">categoryid</th>
       <th scope="col">parentid</th>
       <th scope="col">name</th>
@@ -33,7 +32,6 @@
 
     <tr>
       <td><{$faq.i}></td>
-      <td><a href="copysfaq.php?op=delsfaq&categoryid=<{$faq.categoryid}>" class="btn btn-danger d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;" aria-label="<{$smarty.const._TAD_DEL}>"><i class="fa fa-trash" aria-hidden="true"></i></a></td>
       <td><{$faq.categoryid}></td>
       <td><{$faq.parentid}></td>
       <td><{$faq.name|escape:'html'}></td>
