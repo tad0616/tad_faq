@@ -5,7 +5,7 @@ global $xoopsConfig;
 //---模組基本資訊---//
 $modversion['name'] = _MI_TADFAQ_NAME;
 // $modversion['version'] = 3.0;
-$modversion['version'] = ($_SESSION['xoops_version'] ?? 0) >= 20511 ? '4.1.0-Stable' : '4.1';
+$modversion['version'] = ($_SESSION['xoops_version'] ?? 0) >= 20511 ? '4.2.0-Stable' : '4.2';
 $modversion['description'] = _MI_TADFAQ_DESC;
 $modversion['author'] = _MI_TADFAQ_AUTHOR;
 $modversion['credits'] = _MI_TADFAQ_CREDITS;
